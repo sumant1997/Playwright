@@ -1,6 +1,6 @@
 
 pipeline {
-    agent any
+    agent { label 'desktop-agent' }
 
     options {
         skipDefaultCheckout(true)
@@ -17,7 +17,6 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m venv .venv'
                 bat 'C:\\Python315\\python.exe -m pip install -r requirements.txt'
             }
         }

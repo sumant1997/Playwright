@@ -1,5 +1,8 @@
 
 pipeline {
+    triggers {
+    githubPush()
+}
     agent { label 'desktop-agent' }
 
     options {
@@ -29,7 +32,9 @@ pipeline {
 
         stage('Execute Test Cases') {
             steps {
-                bat 'C:\\Python315\\python.exe -m pytest -v --headec --base-url=https://practicetestautomation.com/practice-test-login --junitxml=reports/results.xml --html=reports/report.html --self-contained-html --screenshot=only-on-failure --tracing=retain-on-failure'
+                bat 'if not exist reports mkdir reports'
+                bat 'if not exist logs mkdir logs'
+                bat 'C:\\Python315\\python.exe -m pytest tests\\UI\\test_login.py -v --headed --base-url=https://practicetestautomation.com/practice-test-login --junitxml=reports\\results.xml --html=reports\\report.html --self-contained-html --output=test-results --screenshot=on --tracing=on --log-file=logs\\pytest.log --log-file-level=INFO'
             }
         }
     }

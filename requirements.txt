@@ -1,0 +1,10 @@
+playwright
+pytest
+pytest-playwright
+pytest-xdist
+pytest-base-url
+pytest-html
+requests
+python-dotenv
+PyYAML
+psycopg[binary]

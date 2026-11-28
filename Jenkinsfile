@@ -1,8 +1,5 @@
 
 pipeline {
-    triggers {
-    githubPush()
-}
     agent { label 'desktop-agent' }
 
     options {
